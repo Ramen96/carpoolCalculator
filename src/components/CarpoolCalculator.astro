@@ -1,0 +1,82 @@
+---
+import '../styles/calculator.css';
+---
+
+<div class="calc-wrapper">
+  <main class="calc-card">
+    <header class="calc-header">
+      <h2>Fuel_Split</h2>
+      <p>SYS.v7.3 // UI_FINAL_STACK</p>
+    </header>
+
+    <div class="calc-grid">
+      <div class="input-field">
+        <label for="mpg">Efficiency (MPG)</label>
+        <input type="number" id="mpg" placeholder="00" step="0.1" inputmode="decimal" />
+      </div>
+
+      <div class="input-field">
+        <label for="distance">Distance (MI)</label>
+        <input type="number" id="distance" placeholder="00" step="0.1" inputmode="decimal" />
+      </div>
+
+      <div class="input-field">
+        <label for="price">Gas Price ($)</label>
+        <input type="number" id="price" placeholder="0.00" step="0.01" inputmode="decimal" />
+      </div>
+
+      <div class="input-field">
+        <label for="split">Share (%)</label>
+        <input type="number" id="split" value="50" step="1" inputmode="numeric" />
+      </div>
+    </div>
+
+    <section class="results">
+      <div class="result-item">
+        <span>Total_Trip</span>
+        <span id="total-cost" class="value">$0.00</span>
+      </div>
+      <div class="result-item total">
+        <span>Due</span>
+        <span id="your-share" class="value">$0.00</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const inputs = {
+    mpg: document.getElementById('mpg'),
+    distance: document.getElementById('distance'),
+    price: document.getElementById('price'),
+    split: document.getElementById('split')
+  };
+
+  const totalEl = document.getElementById('total-cost');
+  const shareEl = document.getElementById('your-share');
+
+  function update() {
+    const mpg = parseFloat(inputs.mpg.value) || 0;
+    const dist = parseFloat(inputs.distance.value) || 0;
+    const price = parseFloat(inputs.price.value) || 0;
+    const split = (parseFloat(inputs.split.value) || 0) / 100;
+
+    if (mpg > 0 && dist > 0 && price > 0) {
+      const total = (dist / mpg) * price;
+      const share = total * split;
+      
+      const fmt = n => `$${n.toLocaleString(undefined, {
+        minimumFractionDigits: 2, 
+        maximumFractionDigits: 2
+      })}`;
+
+      totalEl.textContent = fmt(total);
+      shareEl.textContent = fmt(share);
+    } else {
+      totalEl.textContent = '$0.00';
+      shareEl.textContent = '$0.00';
+    }
+  }
+
+  Object.values(inputs).forEach(el => el.addEventListener('input', update));
+</script>

@@ -1,46 +1,56 @@
-# Astro Starter Kit: Basics
+### Carpool Fuel Splitter
 
-```sh
-npm create astro@latest -- --template basics
-```
+A minimal, Cyberpunk-themed web utility built with Astro for calculating gas share contributions. This project provides a streamlined tool for personal use, focusing on fast calculations and a Neo-Tokyo aesthetic.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Features
 
-## 🚀 Project Structure
+* **Responsive Design**: Mobile-first UI that adapts to a full-screen application on devices 600px and smaller.
+* **System-Aware Themes**: Automatic switching between Neon-Dark and High-Contrast Light modes based on OS settings.
+* **Clean Geometry**: Sharp, cyberpunk-inspired layout with a 30px square grid background.
+* **Zero-Dependency Logic**: Lightweight client-side calculations with no external tracking or heavy libraries.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project Structure
 
 ```text
 /
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
+├── public/          # Static assets (favicons, etc.)
+├── src/
+│   ├── components/  # CarpoolCalculator.astro logic
+│   ├── styles/      # calculator.css (Theming and Layout)
+│   ├── layouts/     # Base HTML structure
+│   └── pages/       # index.astro entry point
 └── package.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Setup and Installation
 
-## 🧞 Commands
+### Local Development
 
-All commands are run from the root of the project, from a terminal:
+1. **Clone the repository:**
+   ```sh
+   git clone https://github.com/Ramen96/carpoolCalculator.git
+   cd carpoolCalculator
+   ```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+2. **Install dependencies:**
+   ```sh
+   npm install
+   ```
 
-## 👀 Want to learn more?
+3. **Start the development server:**
+   ```sh
+   npm run dev
+   ```
+   Access the local instance at `http://localhost:4321`.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+### Production Build
+
+To generate an optimized static build of the project:
+```sh
+npm run build
+```
+The production-ready files will be located in the `./dist/` directory.
+
+## License
+
+This project is open-source and available under the MIT License. Feel free to clone, modify, and use it for your own trips.
